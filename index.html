@@ -3,348 +3,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profe Simulator - María</title>
+
+<title>Profe María Simulator</title>
 
 <style>
-* {
-    box-sizing: border-box;
+
+*{
+    box-sizing:border-box;
 }
 
-body {
-    margin: 0;
-    background: #f4efff;
-    color: #29213d;
-    font-family: Arial, sans-serif;
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f3edff;
+    color:#29213d;
 }
 
-header {
-    background: #8d69d8;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    border-radius: 0 0 28px 28px;
+header{
+    background:#8d69d8;
+    color:white;
+    text-align:center;
+    padding:22px;
+    border-radius:0 0 25px 25px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 28px;
+header h1{
+    margin:0;
 }
 
-header p {
-    margin: 6px 0 0;
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:15px;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 14px;
+.stat{
+    background:white;
+    padding:13px;
+    border-radius:16px;
+    box-shadow:0 3px 10px #0002;
 }
 
-.stat {
-    background: white;
-    padding: 13px;
-    border-radius: 18px;
-    box-shadow: 0 3px 12px #00000012;
+.stat b{
+    display:block;
+    font-size:18px;
+    margin-top:5px;
 }
 
-.stat b {
-    display: block;
-    font-size: 18px;
-    margin-top: 5px;
+main{
+    padding:10px 15px 30px;
 }
 
-.menu,
-.section {
-    padding: 10px 15px 30px;
+.screen{
+    display:none;
 }
 
-.section {
-    display: none;
+.screen.active{
+    display:block;
 }
 
-.section.active {
-    display: block;
+button{
+    width:100%;
+    padding:15px;
+    margin:6px 0;
+    border:0;
+    border-radius:16px;
+    background:white;
+    font-size:16px;
+    font-weight:bold;
+    color:#29213d;
+    box-shadow:0 3px 10px #0002;
 }
 
-button {
-    width: 100%;
-    border: 0;
-    border-radius: 17px;
-    background: white;
-    padding: 15px;
-    margin: 6px 0;
-    font-size: 16px;
-    font-weight: bold;
-    color: #29213d;
-    box-shadow: 0 3px 10px #00000012;
+button:active{
+    transform:scale(.97);
 }
 
-button:active {
-    transform: scale(.98);
+.primary{
+    background:#8d69d8;
+    color:white;
 }
 
-button:disabled {
-    opacity: .5;
+.green{
+    background:#55a879;
+    color:white;
 }
 
-.purple {
-    background: #8d69d8;
-    color: white;
+.orange{
+    background:#e3a23c;
+    color:white;
 }
 
-.green {
-    background: #55a879;
-    color: white;
+.red{
+    background:#d95767;
+    color:white;
 }
 
-.red {
-    background: #d94b5b;
-    color: white;
+.card{
+    background:white;
+    padding:17px;
+    margin:10px 0;
+    border-radius:17px;
+    box-shadow:0 3px 10px #0002;
 }
 
-.orange {
-    background: #e6a23c;
-    color: white;
+.card h3{
+    margin-top:0;
 }
 
-.card {
-    background: white;
-    padding: 17px;
-    margin: 10px 0;
-    border-radius: 18px;
-    box-shadow: 0 3px 10px #00000012;
+.good{
+    color:#29844f;
 }
 
-.card h3 {
-    margin-top: 0;
+.bad{
+    color:#c83d50;
 }
 
-.small {
-    color: #777;
-    font-size: 13px;
+.small{
+    color:#777;
+    font-size:13px;
 }
 
-.good {
-    color: #27804e;
-}
-
-.bad {
-    color: #c7374c;
-}
-
-.warning {
-    color: #d2871e;
-}
-
-.badge {
-    display: inline-block;
-    background: #eee7ff;
-    padding: 6px 9px;
-    border-radius: 10px;
-    margin: 3px;
-}
-
-select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    margin: 5px 0 12px;
-    font-size: 16px;
-}
-
-.story {
-    background: #fff7df;
-    border-left: 5px solid #e6a23c;
-}
-
-.achievement {
-    background: #f0eaff;
-}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🏫 Profe Simulator</h1>
-    <p>👩‍🏫 María</p>
+
+<h1>🏫 Profe María</h1>
+<p>👩‍🏫 Instituto Simulator</p>
+
 </header>
 
 <div class="stats">
 
-    <div class="stat">
-        💰 Dinero
-        <b id="money">1.250 €</b>
-    </div>
+<div class="stat">
+💰 Dinero
+<b id="money">1250 €</b>
+</div>
 
-    <div class="stat">
-        ⭐ Reputación
-        <b id="reputation">85</b>
-    </div>
+<div class="stat">
+⭐ Reputación
+<b id="rep">85</b>
+</div>
 
-    <div class="stat">
-        ⚡ Energía
-        <b id="energy">100</b>
-    </div>
+<div class="stat">
+⚡ Energía
+<b id="energy">100</b>
+</div>
 
-    <div class="stat">
-        😵 Estrés
-        <b id="stress">10</b>
-    </div>
+<div class="stat">
+😵 Estrés
+<b id="stress">10</b>
+</div>
 
-    <div class="stat">
-        📚 Nivel
-        <b id="level">1</b>
-    </div>
+<div class="stat">
+⭐ Nivel
+<b id="level">1</b>
+</div>
 
-    <div class="stat">
-        📅 Día
-        <b id="day">1</b>
-    </div>
+<div class="stat">
+📅 Día
+<b id="day">1</b>
+</div>
 
 </div>
+
+
+<main>
 
 
 <!-- INICIO -->
 
-<div id="home" class="menu">
-
-    <div class="card story">
-
-        <h3 id="storyTitle">📖 Capítulo 1</h3>
-
-        <p id="storyText">
-            Hoy es el primer día de María como profesora.
-            ¡Bienvenida al instituto!
-        </p>
-
-    </div>
-
-    <button onclick="openSection('schedule')">
-        📅 Horario
-    </button>
-
-    <button onclick="openSection('classes')">
-        📚 Dar clase
-    </button>
-
-    <button onclick="openSection('students')">
-        👨‍🎓 Alumnos
-    </button>
-
-    <button onclick="openSection('exams')">
-        📝 Exámenes
-    </button>
-
-    <button onclick="openSection('homework')">
-        ✏️ Deberes
-    </button>
-
-    <button onclick="openSection('incidents')">
-        🚨 Incidencias
-    </button>
-
-    <button onclick="openSection('events')">
-        🎉 Eventos
-    </button>
-
-    <button onclick="openSection('trips')">
-        🚌 Excursiones
-    </button>
-
-    <button onclick="openSection('families')">
-        👨‍👩‍👧 Familias
-    </button>
-
-    <button onclick="openSection('institute')">
-        🏫 Instituto
-    </button>
-
-    <button onclick="openSection('staff')">
-        ☕ Sala de profesores
-    </button>
-
-    <button onclick="openSection('house')">
-        🏠 Casa de María
-    </button>
-
-    <button onclick="openSection('shop')">
-        🛒 Tienda
-    </button>
-
-    <button onclick="openSection('career')">
-        🏆 Carrera
-    </button>
-
-    <button onclick="openSection('achievements')">
-        🏅 Logros
-    </button>
-
-    <button onclick="openSection('log')">
-        📋 Diario
-    </button>
-
-    <button class="purple" onclick="endDay()">
-        🌙 Terminar día
-    </button>
-
-</div>
-
-
-<!-- HORARIO -->
-
-<div id="schedule" class="section">
-
-<button class="purple" onclick="goHome()">← Volver</button>
-
-<h2>📅 Horario</h2>
+<div id="home" class="screen active">
 
 <div class="card">
-<h3>Lunes</h3>
 
-<p>08:00 🧪 Ciencias</p>
-<p>09:00 📐 Matemáticas</p>
-<p>10:00 ☕ Recreo</p>
-<p>10:30 📖 Lengua</p>
-<p>11:30 🇬🇧 Inglés</p>
-<p>12:30 👨‍🎓 Tutoría</p>
-<p>13:30 🏠 Fin</p>
+<h3 id="chapter">
+📖 Primer día
+</h3>
+
+<p id="story">
+María acaba de empezar a trabajar como profesora.
+¡Tiene todo un instituto por delante!
+</p>
+
 </div>
 
-<div class="card">
-<h3>Martes</h3>
+<button class="primary" onclick="show('classes')">
+📚 Dar clase
+</button>
 
-<p>08:00 📐 Matemáticas</p>
-<p>09:00 💻 Tecnología</p>
-<p>10:00 ☕ Recreo</p>
-<p>10:30 🧪 Ciencias</p>
-<p>11:30 📚 Lengua</p>
-</div>
+<button onclick="show('students')">
+👨‍🎓 Alumnos
+</button>
 
-<div class="card">
-<h3>Miércoles</h3>
+<button onclick="show('exams')">
+📝 Exámenes
+</button>
 
-<p>08:00 🇬🇧 Inglés</p>
-<p>09:00 📚 Lengua</p>
-<p>10:00 ☕ Recreo</p>
-<p>10:30 📐 Matemáticas</p>
-<p>11:30 📝 Examen</p>
-</div>
+<button onclick="show('homework')">
+✏️ Corregir deberes
+</button>
+
+<button onclick="show('incidents')">
+🚨 Incidencias
+</button>
+
+<button onclick="show('events')">
+🎉 Eventos
+</button>
+
+<button onclick="show('trips')">
+🚌 Excursiones
+</button>
+
+<button onclick="show('families')">
+👨‍👩‍👧 Familias
+</button>
+
+<button onclick="show('teachers')">
+☕ Sala de profesores
+</button>
+
+<button onclick="show('house')">
+🏠 Casa
+</button>
+
+<button onclick="show('shop')">
+🛒 Tienda
+</button>
+
+<button onclick="show('career')">
+🏆 Carrera
+</button>
+
+<button onclick="show('achievements')">
+🏅 Logros
+</button>
+
+<button onclick="show('diary')">
+📋 Diario
+</button>
+
+<button class="orange" onclick="finishDay()">
+🌙 Terminar día
+</button>
 
 </div>
 
 
 <!-- CLASES -->
 
-<div id="classes" class="section">
+<div id="classes" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>📚 Dar clase</h2>
 
 <div class="card">
+
+<p>Elige asignatura:</p>
 
 <select id="subject">
 
@@ -357,7 +278,7 @@ select {
 
 </select>
 
-<button class="purple" onclick="teachClass()">
+<button class="primary" onclick="teach()">
 👩‍🏫 DAR CLASE
 </button>
 
@@ -370,9 +291,9 @@ select {
 
 <!-- ALUMNOS -->
 
-<div id="students" class="section">
+<div id="students" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>👨‍🎓 Alumnos</h2>
 
@@ -383,15 +304,15 @@ select {
 
 <!-- EXÁMENES -->
 
-<div id="exams" class="section">
+<div id="exams" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>📝 Exámenes</h2>
 
 <div class="card">
 
-<select id="examSubject">
+<select id="exam">
 
 <option>Matemáticas</option>
 <option>Lengua</option>
@@ -401,7 +322,7 @@ select {
 
 </select>
 
-<button class="purple" onclick="giveExam()">
+<button class="primary" onclick="examTest()">
 📝 HACER EXAMEN
 </button>
 
@@ -414,9 +335,9 @@ select {
 
 <!-- DEBERES -->
 
-<div id="homework" class="section">
+<div id="homework" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>✏️ Deberes</h2>
 
@@ -426,8 +347,8 @@ select {
 📚 Hay trabajos pendientes de corregir.
 </p>
 
-<button class="purple" onclick="correctHomework()">
-✏️ CORREGIR DEBERES
+<button class="primary" onclick="correct()">
+✏️ CORREGIR
 </button>
 
 </div>
@@ -439,35 +360,91 @@ select {
 
 <!-- INCIDENCIAS -->
 
-<div id="incidents" class="section">
+<div id="incidents" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
-<h2>🚨 Incidencias</h2>
+<h2>🚨 Incidencia</h2>
 
-<div id="incidentBox"></div>
+<div class="card">
+
+<h3 id="incidentTitle">
+😴 Un alumno se ha quedado dormido
+</h3>
+
+<p id="incidentText">
+María tiene que decidir qué hacer.
+</p>
+
+<button class="primary" onclick="incident('talk')">
+🗣️ Hablar con él
+</button>
+
+<button class="green" onclick="incident('help')">
+🤝 Ayudar
+</button>
+
+<button class="red" onclick="incident('director')">
+👩‍💼 Avisar a dirección
+</button>
+
+</div>
 
 </div>
 
 
 <!-- EVENTOS -->
 
-<div id="events" class="section">
+<div id="events" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🎉 Eventos</h2>
 
-<div id="eventList"></div>
+<div class="card">
+
+<h3>🔬 Feria de ciencias</h3>
+
+<p>Los alumnos presentan sus proyectos.</p>
+
+<button class="primary" onclick="eventGame('Feria de ciencias')">
+🎉 Participar
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>🏃 Día deportivo</h3>
+
+<p>Actividades deportivas del instituto.</p>
+
+<button class="primary" onclick="eventGame('Día deportivo')">
+🏃 Participar
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>🎭 Obra de teatro</h3>
+
+<p>Los alumnos preparan una actuación.</p>
+
+<button class="primary" onclick="eventGame('Obra de teatro')">
+🎭 Participar
+</button>
+
+</div>
 
 </div>
 
 
 <!-- EXCURSIONES -->
 
-<div id="trips" class="section">
+<div id="trips" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🚌 Excursiones</h2>
 
@@ -475,10 +452,8 @@ select {
 
 <h3>🏛️ Museo</h3>
 
-<p>Visita cultural con los alumnos.</p>
-
-<button class="purple" onclick="trip('Museo')">
-🚌 IR AL MUSEO
+<button onclick="trip('Museo')">
+🏛️ Ir al museo
 </button>
 
 </div>
@@ -487,10 +462,8 @@ select {
 
 <h3>🔬 Centro de ciencias</h3>
 
-<p>Experimentos y actividades.</p>
-
-<button class="purple" onclick="trip('Centro de ciencias')">
-🔬 IR AL CENTRO
+<button onclick="trip('Centro de ciencias')">
+🔬 Ir al centro
 </button>
 
 </div>
@@ -499,10 +472,8 @@ select {
 
 <h3>🌳 Parque natural</h3>
 
-<p>Excursión al aire libre.</p>
-
-<button class="purple" onclick="trip('Parque natural')">
-🌳 IR AL PARQUE
+<button onclick="trip('Parque natural')">
+🌳 Ir al parque
 </button>
 
 </div>
@@ -512,21 +483,21 @@ select {
 
 <!-- FAMILIAS -->
 
-<div id="families" class="section">
+<div id="families" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>👨‍👩‍👧 Familias</h2>
 
 <div class="card">
 
-<h3>📞 Reunión</h3>
+<h3>📞 Reunión con familias</h3>
 
 <p>
-Habla con las familias sobre los alumnos.
+Habla sobre las notas y comportamiento.
 </p>
 
-<button class="purple" onclick="familyMeeting()">
+<button class="primary" onclick="family()">
 📞 HACER REUNIÓN
 </button>
 
@@ -535,77 +506,34 @@ Habla con las familias sobre los alumnos.
 </div>
 
 
-<!-- INSTITUTO -->
+<!-- PROFESORES -->
 
-<div id="institute" class="section">
+<div id="teachers" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
-
-<h2>🏫 Instituto</h2>
-
-<div class="card">🚪 Aulas<br><span class="small">12 aulas disponibles.</span></div>
-
-<div class="card">🧪 Laboratorio<br><span class="small">Para experimentos.</span></div>
-
-<div class="card">📚 Biblioteca<br><span class="small">Zona de estudio.</span></div>
-
-<div class="card">💻 Informática<br><span class="small">10 ordenadores.</span></div>
-
-<div class="card">🏀 Gimnasio<br><span class="small">Zona deportiva.</span></div>
-
-<div class="card">🌳 Patio<br><span class="small">Zona de recreo.</span></div>
-
-<div class="card">👩‍💼 Dirección<br><span class="small">Oficina de dirección.</span></div>
-
-</div>
-
-
-<!-- SALA PROFESORES -->
-
-<div id="staff" class="section">
-
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>☕ Sala de profesores</h2>
 
-<div class="card">
-
-<h3>☕ Cafetera</h3>
-
-<button class="purple" onclick="coffee()">
-☕ TOMAR CAFÉ
+<button onclick="coffee()">
+☕ Tomar café
 </button>
 
-</div>
-
-<div class="card">
-
-<h3>👥 Reunión</h3>
-
-<button class="purple" onclick="meeting()">
-📋 REUNIÓN
+<button onclick="teacherMeeting()">
+📋 Reunión de profesores
 </button>
 
-</div>
-
-<div class="card">
-
-<h3>💬 Compañeros</h3>
-
-<button class="purple" onclick="chatTeachers()">
-💬 CHARLAR
+<button onclick="chat()">
+💬 Hablar con compañeros
 </button>
-
-</div>
 
 </div>
 
 
 <!-- CASA -->
 
-<div id="house" class="section">
+<div id="house" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🏠 Casa de María</h2>
 
@@ -613,10 +541,8 @@ Habla con las familias sobre los alumnos.
 
 <h3>🛏️ Dormitorio</h3>
 
-<p>Descansa y recupera energía.</p>
-
-<button class="purple" onclick="sleep()">
-😴 DORMIR
+<button class="primary" onclick="sleep()">
+😴 Dormir
 </button>
 
 </div>
@@ -625,8 +551,8 @@ Habla con las familias sobre los alumnos.
 
 <h3>📚 Preparar clases</h3>
 
-<button class="purple" onclick="prepareClasses()">
-📚 PREPARAR
+<button onclick="prepare()">
+📚 Preparar
 </button>
 
 </div>
@@ -635,8 +561,8 @@ Habla con las familias sobre los alumnos.
 
 <h3>🎮 Tiempo libre</h3>
 
-<button class="purple" onclick="freeTime()">
-🎮 RELAJARSE
+<button onclick="freeTime()">
+🎮 Relajarse
 </button>
 
 </div>
@@ -646,35 +572,105 @@ Habla con las familias sobre los alumnos.
 
 <!-- TIENDA -->
 
-<div id="shop" class="section">
+<div id="shop" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🛒 Tienda</h2>
 
-<div id="shopList"></div>
+<div class="card">
+
+<h3>☕ Cafetera</h3>
+
+<p>Precio: 100 €</p>
+
+<button onclick="buy('coffee')">
+🛒 Comprar
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>💻 Ordenador</h3>
+
+<p>Precio: 500 €</p>
+
+<button onclick="buy('computer')">
+🛒 Comprar
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>📽️ Proyector</h3>
+
+<p>Precio: 750 €</p>
+
+<button onclick="buy('projector')">
+🛒 Comprar
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>📚 Biblioteca</h3>
+
+<p>Precio: 900 €</p>
+
+<button onclick="buy('library')">
+🛒 Comprar
+</button>
+
+</div>
 
 </div>
 
 
 <!-- CARRERA -->
 
-<div id="career" class="section">
+<div id="career" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🏆 Carrera</h2>
 
-<div id="careerInfo"></div>
+<div class="card">
+
+<h3 id="careerTitle">
+👩‍🏫 Profesora nueva
+</h3>
+
+<p>
+⭐ Nivel: <b id="careerLevel">1</b>
+</p>
+
+<p>
+✨ Experiencia: <b id="xp">0</b> XP
+</p>
+
+<p>
+📚 Clases dadas:
+<b id="lessons">0</b>
+</p>
+
+<p>
+📝 Exámenes:
+<b id="examsDone">0</b>
+</p>
+
+</div>
 
 </div>
 
 
 <!-- LOGROS -->
 
-<div id="achievements" class="section">
+<div id="achievements" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
 <h2>🏅 Logros</h2>
 
@@ -685,683 +681,1163 @@ Habla con las familias sobre los alumnos.
 
 <!-- DIARIO -->
 
-<div id="log" class="section">
+<div id="diary" class="screen">
 
-<button class="purple" onclick="goHome()">← Volver</button>
+<button onclick="home()">← Volver</button>
 
-<h2>📋 Diario</h2>
+<h2>📋 Diario de María</h2>
 
-<div id="logList"></div>
+<div id="diaryList"></div>
 
 </div>
 
 
+</main>
+
+
 <script>
+
+
+// ===============================
+// DATOS DEL JUEGO
+// ===============================
 
 let game = {
 
-money: 1250,
+money:1250,
 
-reputation: 85,
+rep:85,
 
-energy: 100,
+energy:100,
 
-stress: 10,
+stress:10,
 
-level: 1,
+level:1,
 
-xp: 0,
+xp:0,
 
-day: 1,
+day:1,
 
-lessons: 0,
+lessons:0,
 
-exams: 0,
+exams:0,
 
-homework: 0,
+coffee:false,
 
-trips: 0,
+computer:false,
 
-studentsHelped: 0,
+projector:false,
 
-prepared: false,
+library:false,
 
-storyChapter: 1,
+prepared:false,
 
-coffeeMachine: false,
+studentsHelped:0,
 
-computer: false,
+trips:0,
 
-projector: false,
+achievements:[],
 
-library: false,
+diary:[]
 
-achievements: [],
+};
 
-log: [],
 
-students: [
+// ===============================
+// GUARDAR PARTIDA
+// ===============================
+
+function save(){
+
+localStorage.setItem(
+"profeMaria",
+JSON.stringify(game)
+);
+
+}
+
+
+// ===============================
+// CARGAR PARTIDA
+// ===============================
+
+function load(){
+
+let saved=localStorage.getItem("profeMaria");
+
+if(saved){
+
+game=JSON.parse(saved);
+
+}
+
+}
+
+
+// ===============================
+// CAMBIAR PANTALLA
+// ===============================
+
+function show(id){
+
+document
+.querySelectorAll(".screen")
+.forEach(
+screen=>{
+screen.classList.remove("active");
+}
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+render();
+
+}
+
+
+// ===============================
+// VOLVER
+// ===============================
+
+function home(){
+
+show("home");
+
+}
+
+
+// ===============================
+// ACTUALIZAR DATOS
+// ===============================
+
+function render(){
+
+document.getElementById("money")
+.innerText=
+game.money.toLocaleString("es-ES")+" €";
+
+document.getElementById("rep")
+.innerText=
+Math.round(game.rep);
+
+document.getElementById("energy")
+.innerText=
+Math.round(game.energy);
+
+document.getElementById("stress")
+.innerText=
+Math.round(game.stress);
+
+document.getElementById("level")
+.innerText=
+game.level;
+
+document.getElementById("day")
+.innerText=
+game.day;
+
+document.getElementById("xp")
+.innerText=
+game.xp;
+
+document.getElementById("lessons")
+.innerText=
+game.lessons;
+
+document.getElementById("examsDone")
+.innerText=
+game.exams;
+
+document.getElementById("careerLevel")
+.innerText=
+game.level;
+
+renderStudents();
+
+renderAchievements();
+
+renderDiary();
+
+updateCareer();
+
+}
+
+
+// ===============================
+// ALUMNOS
+// ===============================
+
+let students=[
 
 {
 name:"Lucía",
 emoji:"👧",
-type:"📚 Muy estudiosa",
-grade:8,
+grade:8.5,
 behavior:90,
-attendance:98,
 motivation:95
 },
 
 {
 name:"Daniel",
 emoji:"👦",
-type:"😂 Bromista",
 grade:6,
 behavior:55,
-attendance:90,
-motivation:70
+motivation:65
 },
 
 {
 name:"Sofía",
 emoji:"👧",
-type:"🤓 Inteligente",
-grade:9,
+grade:9.2,
 behavior:95,
-attendance:97,
 motivation:98
 },
 
 {
 name:"Álvaro",
 emoji:"👦",
-type:"😴 Se distrae",
-grade:5,
+grade:5.5,
 behavior:50,
-attendance:82,
 motivation:55
 },
 
 {
 name:"Nora",
 emoji:"👧",
-type:"🎨 Creativa",
-grade:7,
-behavior:80,
-attendance:94,
+grade:7.4,
+behavior:82,
 motivation:85
 },
 
 {
 name:"Hugo",
 emoji:"👦",
-type:"🏃 Inquieto",
-grade:6,
+grade:6.3,
 behavior:60,
-attendance:88,
-motivation:65
+motivation:70
 },
 
 {
 name:"Emma",
 emoji:"👧",
-type:"📝 Trabajadora",
-grade:8,
+grade:8.1,
 behavior:88,
-attendance:96,
 motivation:90
 },
 
 {
 name:"Pablo",
 emoji:"👦",
-type:"🎮 Gamer",
-grade:6,
+grade:6.7,
 behavior:65,
-attendance:91,
 motivation:72
 }
 
-]
-
-};
+];
 
 
-/* GUARDAR */
+// ===============================
+// MOSTRAR ALUMNOS
+// ===============================
 
-function save() {
+function renderStudents(){
 
-    localStorage.setItem(
-        "profeMariaSimulator",
-        JSON.stringify(game)
-    );
+let box=
+document.getElementById("studentList");
+
+if(!box)return;
+
+box.innerHTML="";
+
+students.forEach(
+(student,index)=>{
+
+box.innerHTML+=`
+
+<div class="card">
+
+<h3>
+${student.emoji}
+${student.name}
+</h3>
+
+<p>
+📊 Nota:
+<b>${student.grade.toFixed(1)}</b>
+</p>
+
+<p>
+😊 Comportamiento:
+<b>${student.behavior}%</b>
+</p>
+
+<p>
+❤️ Motivación:
+<b>${student.motivation}%</b>
+</p>
+
+<button
+class="primary"
+onclick="helpStudent(${index})">
+
+🤝 Ayudar a ${student.name}
+
+</button>
+
+</div>
+
+`;
+
+}
+
+);
 
 }
 
 
-/* CARGAR */
+// ===============================
+// DAR CLASE
+// ===============================
 
-function load() {
+function teach(){
 
-    let saved =
-        localStorage.getItem(
-            "profeMariaSimulator"
-        );
+if(game.energy<15){
 
-    if(saved) {
+alert("😴 María está demasiado cansada.");
 
-        game = JSON.parse(saved);
+return;
 
-    }
+}
+
+let subject=
+document.getElementById("subject").value;
+
+game.energy-=15;
+
+game.stress+=7;
+
+game.lessons++;
+
+let good=
+Math.random()>0.25;
+
+if(game.prepared){
+
+good=true;
+
+game.prepared=false;
+
+}
+
+if(good){
+
+game.money+=35;
+
+game.rep+=2;
+
+game.xp+=15;
+
+students.forEach(
+student=>{
+
+student.motivation=
+Math.min(
+100,
+student.motivation+2
+);
+
+student.grade=
+Math.min(
+10,
+student.grade+0.1
+);
+
+}
+);
+
+document.getElementById("classResult")
+.innerHTML=`
+
+<div class="card">
+
+<h3 class="good">
+🎉 ¡Clase excelente!
+</h3>
+
+<p>📚 ${subject}</p>
+
+<p>💰 +35 €</p>
+
+<p>⭐ +2 reputación</p>
+
+<p>✨ +15 XP</p>
+
+</div>
+
+`;
+
+}else{
+
+game.money+=15;
+
+game.rep-=1;
+
+game.xp+=5;
+
+document.getElementById("classResult")
+.innerHTML=`
+
+<div class="card">
+
+<h3>
+😅 Clase complicada
+</h3>
+
+<p>
+Algunos alumnos estaban distraídos.
+</p>
+
+<p>💰 +15 €</p>
+
+<p>⭐ -1 reputación</p>
+
+</div>
+
+`;
+
+}
+
+log(
+"María dio una clase de "+subject+"."
+);
+
+levelUp();
+
+save();
+
+render();
 
 }
 
 
-/* DINERO */
+// ===============================
+// AYUDAR ALUMNO
+// ===============================
 
-function money() {
+function helpStudent(index){
 
-    return Math.floor(game.money)
-    .toLocaleString("es-ES") + " €";
+if(game.energy<10){
+
+alert("😴 María necesita descansar.");
+
+return;
+
+}
+
+let s=students[index];
+
+game.energy-=10;
+
+game.stress+=3;
+
+s.grade=
+Math.min(
+10,
+s.grade+0.4
+);
+
+s.motivation=
+Math.min(
+100,
+s.motivation+5
+);
+
+s.behavior=
+Math.min(
+100,
+s.behavior+2
+);
+
+game.studentsHelped++;
+
+game.rep+=1;
+
+game.xp+=10;
+
+log(
+"María ayudó a "+s.name+"."
+);
+
+levelUp();
+
+save();
+
+render();
 
 }
 
 
-/* ACTUALIZAR */
+// ===============================
+// EXAMEN
+// ===============================
 
-function update() {
+function examTest(){
 
-    document.getElementById("money")
-        .textContent = money();
+if(game.energy<20){
 
-    document.getElementById("reputation")
-        .textContent = Math.round(game.reputation);
+alert("😴 María está demasiado cansada.");
 
-    document.getElementById("energy")
-        .textContent = Math.round(game.energy);
+return;
 
-    document.getElementById("stress")
-        .textContent = Math.round(game.stress);
+}
 
-    document.getElementById("level")
-        .textContent = game.level;
+let subject=
+document.getElementById("exam").value;
 
-    document.getElementById("day")
-        .textContent = game.day;
+game.energy-=20;
+
+game.stress+=10;
+
+game.exams++;
+
+let average=0;
+
+students.forEach(
+student=>{
+
+student.grade=
+Math.max(
+1,
+Math.min(
+10,
+student.grade+
+(Math.random()*1.2-0.4)
+)
+);
+
+average+=student.grade;
+
+}
+);
+
+average/=students.length;
+
+let reward=
+Math.floor(average*25);
+
+game.money+=reward;
+
+game.xp+=25;
+
+if(average>=6){
+
+game.rep+=3;
+
+}else{
+
+game.rep-=2;
+
+}
+
+document.getElementById("examResult")
+.innerHTML=`
+
+<div class="card">
+
+<h3>📝 Examen terminado</h3>
+
+<p>
+📚 ${subject}
+</p>
+
+<p>
+📊 Media:
+<b>${average.toFixed(1)}</b>
+</p>
+
+<p>
+💰 +${reward} €
+</p>
+
+<p>
+✨ +25 XP
+</p>
+
+</div>
+
+`;
+
+log(
+"María hizo un examen de "+subject+"."
+);
+
+levelUp();
+
+save();
+
+render();
 
 }
 
 
-/* NAVEGACIÓN */
+// ===============================
+// DEBERES
+// ===============================
 
-function openSection(id) {
+function correct(){
 
-    document.getElementById("home")
-        .style.display = "none";
+if(game.energy<10){
 
-    document.querySelectorAll(".section")
-        .forEach(
-            x => x.classList.remove("active")
-        );
+alert("😴 María necesita descansar.");
 
-    document.getElementById(id)
-        .classList.add("active");
+return;
 
-    render();
+}
+
+game.energy-=10;
+
+game.stress+=4;
+
+let amount=
+Math.floor(Math.random()*8)+4;
+
+let reward=
+amount*8;
+
+game.money+=reward;
+
+game.rep+=1;
+
+game.xp+=8;
+
+document.getElementById("homeworkResult")
+.innerHTML=`
+
+<div class="card">
+
+<h3 class="good">
+✏️ Deberes corregidos
+</h3>
+
+<p>
+📚 ${amount} trabajos
+</p>
+
+<p>
+💰 +${reward} €
+</p>
+
+<p>
+⭐ +1 reputación
+</p>
+
+</div>
+
+`;
+
+log(
+"María corrigió "+amount+" deberes."
+);
+
+levelUp();
+
+save();
+
+render();
 
 }
 
 
-function goHome() {
+// ===============================
+// INCIDENCIAS
+// ===============================
 
-    document.querySelectorAll(".section")
-        .forEach(
-            x => x.classList.remove("active")
-        );
+function incident(type){
 
-    document.getElementById("home")
-        .style.display = "block";
+game.energy-=8;
 
-    render();
+game.stress+=4;
+
+if(type==="talk"){
+
+game.rep+=2;
+
+game.xp+=10;
+
+log(
+"María resolvió una incidencia hablando."
+);
+
+}
+
+if(type==="help"){
+
+game.rep+=3;
+
+game.xp+=15;
+
+log(
+"María ayudó a un alumno con una incidencia."
+);
+
+}
+
+if(type==="director"){
+
+game.rep+=1;
+
+game.xp+=7;
+
+log(
+"María avisó a dirección."
+);
+
+}
+
+levelUp();
+
+save();
+
+render();
+
+alert("✅ Incidencia solucionada.");
 
 }
 
 
-/* HISTORIA */
+// ===============================
+// EVENTOS
+// ===============================
 
-function updateStory() {
+function eventGame(name){
 
-    let stories = [
+if(game.energy<20){
 
-        [
-            "📖 Capítulo 1",
-            "Primer día de María como profesora. Todo parece tranquilo... de momento."
-        ],
+alert("😴 María está demasiado cansada.");
 
-        [
-            "📖 Capítulo 2",
-            "María ya conoce a sus alumnos. Ahora toca conseguir que trabajen."
-        ],
+return;
 
-        [
-            "📖 Capítulo 3",
-            "Primer examen importante. Los alumnos están nerviosos."
-        ],
+}
 
-        [
-            "📖 Capítulo 4",
-            "¡Excursión! María tendrá que controlar a toda la clase."
-        ],
+game.energy-=20;
 
-        [
-            "📖 Capítulo 5",
-            "Hay un problema en el instituto. María tendrá que tomar una decisión."
-        ],
+game.stress+=5;
 
-        [
-            "📖 Capítulo 6",
-            "Reunión con familias. Toca explicar cómo van los alumnos."
-        ],
+game.money+=60;
 
-        [
-            "📖 Capítulo 7",
-            "Fin de trimestre. María recibe su evaluación."
-        ]
+game.rep+=2;
 
-    ];
+game.xp+=20;
 
-    let index =
-        Math.min(
-            game.storyChapter - 1,
-            stories.length - 1
-        );
+log(
+"María participó en "+name+"."
+);
 
-    document.getElementById("storyTitle")
-        .textContent = stories[index][0];
+levelUp();
 
-    document.getElementById("storyText")
-        .textContent = stories[index][1];
+save();
+
+render();
+
+alert(
+"🎉 Evento terminado\n\n"+
+"💰 +60 €\n"+
+"⭐ +2 reputación\n"+
+"✨ +20 XP"
+);
 
 }
 
 
-/* ALUMNOS */
+// ===============================
+// EXCURSIONES
+// ===============================
 
-function renderStudents() {
+function trip(place){
 
-    let list =
-        document.getElementById("studentList");
+if(game.energy<25){
 
-    if(!list) return;
+alert("😴 María está demasiado cansada.");
 
-    list.innerHTML = "";
+return;
 
-    game.students.forEach(
-        (s,i) => {
+}
 
-            list.innerHTML += `
+game.energy-=25;
 
-            <div class="card">
+game.stress+=6;
 
-                <h3>
-                    ${s.emoji} ${s.name}
-                </h3>
+game.money+=80;
 
-                <span class="badge">
-                    ${s.type}
-                </span>
+game.rep+=3;
 
-                <p>
-                    📊 Nota:
-                    <b>${s.grade.toFixed(1)}</b>
-                </p>
+game.xp+=25;
 
-                <p>
-                    😊 Comportamiento:
-                    <b>${s.behavior}%</b>
-                </p>
+game.trips++;
 
-                <p>
-                    📅 Asistencia:
-                    <b>${s.attendance}%</b>
-                </p>
+log(
+"Excursión realizada: "+place+"."
+);
 
-                <p>
-                    ❤️ Motivación:
-                    <b>${s.motivation}%</b>
-                </p>
+levelUp();
 
-                <button
-                    class="purple"
-                    onclick="helpStudent(${i})">
+save();
 
-                    🤝 Ayudar a ${s.name}
+render();
 
-                </button>
-
-            </div>
-
-            `;
-
-        }
-    );
+alert(
+"🚌 Excursión completada\n\n"+
+place+"\n"+
+"💰 +80 €"
+);
 
 }
 
 
-/* DAR CLASE */
+// ===============================
+// FAMILIAS
+// ===============================
 
-function teachClass() {
+function family(){
 
-    if(game.energy < 15) {
+if(game.energy<15){
 
-        alert(
-            "😴 María está demasiado cansada."
-        );
+alert("😴 María necesita descansar.");
 
-        return;
+return;
 
-    }
+}
 
-    let subject =
-        document.getElementById("subject")
-        .value;
+game.energy-=15;
 
-    game.energy -= 15;
+game.stress+=8;
 
-    game.stress += 7;
+game.rep+=2;
 
-    game.lessons++;
+game.xp+=15;
 
-    let bonus =
-        game.prepared ? 0.25 : 0;
+log(
+"María tuvo una reunión con familias."
+);
 
-    let success =
-        Math.random() < (0.65 + bonus);
+levelUp();
 
-    if(success) {
+save();
 
-        game.reputation += 2;
+render();
 
-        game.money += 35;
-
-        game.xp += 15;
-
-        game.students.forEach(
-            s => {
-
-                s.motivation =
-                    Math.min(
-                        100,
-                        s.motivation + 2
-                    );
-
-                s.grade =
-                    Math.min(
-                        10,
-                        s.grade + 0.1
-                    );
-
-            }
-        );
-
-        document.getElementById("classResult")
-        .innerHTML = `
-
-        <div class="card">
-
-            <h3 class="good">
-                🎉 ¡Clase excelente!
-            </h3>
-
-            <p>📚 ${subject}</p>
-
-            <p>💰 +35 €</p>
-
-            <p>⭐ +2 reputación</p>
-
-            <p>✨ +15 XP</p>
-
-        </div>
-
-        `;
-
-    } else {
-
-        game.reputation -= 1;
-
-        game.money += 15;
-
-        game.xp += 5;
-
-        game.stress += 4;
-
-        document.getElementById("classResult")
-        .innerHTML = `
-
-        <div class="card">
-
-            <h3 class="warning">
-                😅 Clase complicada
-            </h3>
-
-            <p>
-                Algunos alumnos
-                estaban distraídos.
-            </p>
-
-            <p>💰 +15 €</p>
-
-            <p>⭐ -1 reputación</p>
-
-        </div>
-
-        `;
-
-    }
-
-    game.prepared = false;
-
-    addLog(
-        "María dio una clase de " +
-        subject + "."
-    );
-
-    checkLevel();
-
-    save();
-
-    render();
+alert(
+"📞 Reunión terminada\n\n"+
+"⭐ +2 reputación"
+);
 
 }
 
 
-/* AYUDAR ALUMNO */
+// ===============================
+// CAFÉ
+// ===============================
 
-function helpStudent(i) {
+function coffee(){
 
-    if(game.energy < 10) {
+if(!game.coffee){
 
-        alert(
-            "😴 María necesita descansar."
-        );
+alert(
+"☕ Primero tienes que comprar una cafetera."
+);
 
-        return;
+return;
 
-    }
+}
 
-    let s = game.students[i];
+game.energy=
+Math.min(
+100,
+game.energy+30
+);
 
-    game.energy -= 10;
+game.stress=
+Math.max(
+0,
+game.stress-8
+);
 
-    game.stress += 3;
+game.money-=2;
 
-    s.grade =
-        Math.min(
-            10,
-            s.grade + 0.4
-        );
+save();
 
-    s.motivation =
-        Math.min(
-            100,
-            s.motivation + 5
-        );
-
-    s.behavior =
-        Math.min(
-            100,
-            s.behavior + 2
-        );
-
-    game.studentsHelped++;
-
-    game.reputation++;
-
-    game.xp += 10;
-
-    addLog(
-        "María ayudó a " +
-        s.name + "."
-    );
-
-    checkLevel();
-
-    save();
-
-    render();
+render();
 
 }
 
 
-/* EXAMEN */
+// ===============================
+// PROFESORES
+// ===============================
 
-function giveExam() {
+function teacherMeeting(){
 
-    if(game.energy < 20) {
+game.energy-=15;
 
-        alert(
-            "😴 María está demasiado cansada."
-        );
+game.stress+=5;
 
-        return;
+game.rep+=2;
 
-    }
+game.xp+=10;
 
-    let subject =
-        document.getElementById("examSubject")
-        .value;
+log(
+"María asistió a una reunión de profesores."
+);
 
-    game.energy -= 20;
+levelUp();
 
-    game.stress += 10;
+save();
 
-    game.exams++;
-
-    let average = 0;
-
-    game.students.forEach(
-        s => {
-
-            let change =
-                Math.random() * 1.2 - 0.4;
-
-            s.grade =
-                Math.max(
-                    1,
-                    Math.min(
-                        10,
-                        s.grade + change
-                    )
-                );
-
-            average += s.grade;
-
-        }
-    );
-
-    average /=
-        game.students.length;
-
-    let reward =
-        Math.floor(average * 25);
-
-    game.money += reward;
-
-    game.xp += 25;
-
-    if(average >= 6) {
-
-        game.reputation += 3;
-
-    } else {
-
-        game.reputation -= 2;
-
-    }
-
-    document.getElementById("examResult")
-    .innerHTML = `
-
-    <div class="card">
-
-        <h3>📝 Examen terminado</h3>
-
-        <p>📚 ${subject}</p>
-
-        <p>
-            📊 Media:
-            <b>${average.toFixed(1)}</b>
-        </p>
-
-        <p>
-            💰 +${reward} €
-        </p>
-
-        <p>
-            ✨ +25 XP
-        </p>
-
-    </div>
-
-    `;
-
-    addLog(
-        "María hizo un examen de " +
-        subject + "."
-    );
-
-    checkLevel();
-
-    save();
-
-    render();
+render();
 
 }
 
 
-/* DEBERES */
+function chat(){
 
-function correctHomework() {
+game.energy=
+Math.min(
+100,
+game.energy+8
+);
 
-    if(game.energy < 10) {
+game.stress=
+Math.max(
+0,
+game.stress-5
+);
 
-        alert(
-            "😴 María necesita descansar."
-        );
+log(
+"María charló con sus compañeros."
+);
 
-        return;
+save();
 
-    }
+render();
 
-    game.energy -= 10;
+}
 
-    game.stress += 4;
 
-    let amount =
-        Math.floor(
-            Math.random() * 8
-        ) + 4;
+// ===============================
+// CASA
+// ===============================
 
-    let reward =
- 
+function sleep(){
+
+game.energy=100;
+
+game.stress=
+Math.max(
+0,
+game.stress-20
+);
+
+log(
+"María durmió y recuperó energía."
+);
+
+save();
+
+render();
+
+}
+
+
+function prepare(){
+
+if(game.energy<10){
+
+alert("😴 María está demasiado cansada.");
+
+return;
+
+}
+
+game.energy-=10;
+
+game.stress+=3;
+
+game.prepared=true;
+
+game.xp+=8;
+
+log(
+"María preparó las clases."
+);
+
+save();
+
+render();
+
+alert(
+"📚 Clases preparadas.\n"+
+"La próxima clase será mejor."
+);
+
+}
+
+
+function freeTime(){
+
+game.energy=
+Math.min(
+100,
+game.energy+15
+);
+
+game.stress=
+Math.max(
+0,
+game.stress-15
+);
+
+log(
+"María tuvo tiempo libre."
+);
+
+save();
+
+render();
+
+}
+
+
+// ===============================
+// TIENDA
+// ===============================
+
+function buy(item){
+
+let price=0;
+
+if(item==="coffee")price=100;
+
+if(item==="computer")price=500;
+
+if(item==="projector")price=750;
+
+if(item==="library")price=900;
+
+if(game.money<price){
+
+alert("❌ No tienes suficiente dinero.");
+
+return;
+
+}
+
+game.money-=price;
+
+if(item==="coffee")
+game.coffee=true;
+
+if(item==="computer")
+game.computer=true;
+
+if(item==="projector")
+game.projector=true;
+
+if(item==="library")
+game.library=true;
+
+game.rep+=2;
+
+log(
+"María compró una mejora para el instituto."
+);
+
+save();
+
+render();
+
+alert(
+"🛒 ¡Compra realizada!"
+);
+
+}
+
+
+// ===============================
+// SUBIR DE NIVEL
+// ===============================
+
+function levelUp(){
+
+let needed=
+game.level*100;
+
+if(game.xp>=needed){
+
+game.xp-=needed;
+
+game.level++;
+
+game.money+=200;
+
+game.rep+=5;
+
+log(
+"🎉 María subió al nivel "+
+game.level+"."
+);
+
+alert(
+"🎉 ¡SUBISTE DE NIVEL!\n\n"+
+"⭐ Nivel "+game.level+"\n"+
+"💰 +200 €"
+);
+
+}
+
+}
+
+
+// ===============================
+// CARRERA
+// ===============================
+
+function updateCareer(){
+
+let title=
+"👩‍🏫 Profesora nueva";
+
+if(game.level>=5)
+title=
+"📚 Profesora experimentada";
+
+if(game.level>=10)
+title=
+"🏆 Profesora veterana";
+
+if(game.level>=20)
+title=
+"👩‍💼 Jefa de estudios";
+
+document.getElementById(
+"careerTitle"
+).innerText=title;
+
+}
+
+
+// ===============================
+// LOGROS
+// ===============================
+
+function renderAchievements(){
+
+let box=
+document.getElementById(
+"achievementList"
+);
+
+if(!box)return;
+
+l
